@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NENKAN open source: shared styles and React components</title>
+    <meta name="description" content="The open source building blocks behind NENKAN's apps: @nenkan/css, a stylesheet, and @nenkan/ui, React components that use it.">
+    <link rel="canonical" href="https://nenkan.github.io/">
+    <meta property="og:title" content="NENKAN open source">
+    <meta property="og:description" content="The shared stylesheet and React components behind NENKAN's apps.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nenkan.github.io/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@nenkan/css@0.25.1/dist/index.css" integrity="sha384-AlpVjwOCijev8RE23/JXxlupyREvlZ4cVkjB/2tJjavOii/P1eZswiuDaG7BsT6P" crossorigin="anonymous">
+    <!-- Page layout only; the components come from @nenkan/css above. It's inline
+         so that a cached page never gets styles from another version. -->
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      :focus-visible {
+        outline: 3px solid #ffb000;
+        outline-offset: 2px;
+      }
+
+      .skip-link {
+        background-color: #ffffff;
+        left: 8px;
+        padding: 8px 12px;
+        position: absolute;
+        top: -100px;
+        z-index: 2;
+      }
+
+      .skip-link:focus {
+        top: 8px;
+      }
+
+      .wrapper {
+        margin: 0 auto;
+        max-width: 1120px;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      .site-header .header__inner {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+
+      .site-header .header__navigation {
+        flex-wrap: wrap;
+        font-size: 1.5rem;
+        gap: 4px 20px;
+      }
+
+      .site-header a:hover,
+      .text-link {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .intro {
+        background-color: #e7f7ff;
+        padding: 72px 0 120px;
+      }
+
+      .intro h1 {
+        color: #00334d;
+        font-size: clamp(3.4rem, 6vw, 5.6rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+        margin-bottom: 20px;
+        max-width: 16em;
+        text-wrap: balance;
+      }
+
+      .intro p {
+        font-size: 1.9rem;
+        line-height: 1.5;
+        margin: 0;
+        max-width: 34em;
+      }
+
+      /* One result on top, the two ways to write it underneath. */
+      .specimen {
+        background-color: #ffffff;
+        border: 2px solid #00334d;
+        border-radius: 4px;
+        margin-top: -72px;
+      }
+
+      .specimen__result {
+        padding: 32px;
+      }
+
+      .specimen__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .specimen__sources {
+        border-top: 2px solid #00334d;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .package {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 32px;
+      }
+
+      .package + .package {
+        border-left: 2px solid #00334d;
+      }
+
+      .package h2 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .package p {
+        font-size: 1.6rem;
+        margin-bottom: 16px;
+      }
+
+      .package pre {
+        background-color: #f4f4f4;
+        border-radius: 4px;
+        flex: 1;
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin: 0 0 12px;
+        overflow: auto;
+        padding: 16px;
+      }
+
+      .package .package__install {
+        flex: none;
+      }
+
+      .package__links {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 1.5rem;
+        gap: 12px 20px;
+        margin-top: 12px;
+      }
+
+      .about {
+        padding: 72px 0;
+      }
+
+      .about h2 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .about p {
+        font-size: 1.7rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        max-width: 38em;
+      }
+
+      .site-footer {
+        font-size: 1.4rem;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .site-footer .wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: space-between;
+      }
+
+      .site-footer ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      @media (max-width: 799px) {
+        .wrapper {
+          padding: 0 16px;
+        }
+
+        .intro {
+          padding: 40px 0 104px;
+        }
+
+        .specimen__result,
+        .package {
+          padding: 20px 16px;
+        }
+
+        .specimen__sources {
+          grid-template-columns: 1fr;
+        }
+
+        .package + .package {
+          border-left: 0;
+          border-top: 2px solid #00334d;
+        }
+
+        .about {
+          padding: 48px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header site-header">
+      <div class="wrapper header__inner">
+        <a class="header__title" href="/">NENKAN open source</a>
+        <nav aria-label="Main">
+          <ul class="header__navigation">
+            <li><a href="/css/">CSS</a></li>
+            <li><a href="/ui/">React components</a></li>
+            <li><a href="https://github.com/nenkan">GitHub</a></li>
+            <li><a href="https://www.nen-kan.com/">nen-kan.com</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="intro">
+        <div class="wrapper">
+          <h1>The building blocks behind NENKAN’s apps</h1>
+          <p>We share our stylesheet and React components as two open source packages. Use the CSS in any page, or add the components if you work in React.</p>
+        </div>
+      </div>
+
+      <div class="wrapper">
+        <div class="specimen">
+          <div class="specimen__result" role="group" aria-label="Example made with Nenkan CSS">
+            <div class="notice notice--info">
+              <div class="notice__message">Your draft is ready to publish.</div>
+            </div>
+            <div class="specimen__buttons">
+              <button class="button button--primary" type="button">Publish</button>
+              <button class="button" type="button">Keep editing</button>
+              <button class="button button--danger" type="button">Delete</button>
+            </div>
+          </div>
+          <div class="specimen__sources">
+            <section class="package" aria-labelledby="css-package">
+              <h2 id="css-package">Write it in HTML</h2>
+              <p><strong>@nenkan/css</strong> styles forms, buttons, tables, notices and layout through class names.</p>
+              <pre tabindex="0" aria-label="HTML for the example"><code>&lt;div class="notice notice--info"&gt;
+  &lt;div class="notice__message"&gt;
+    Your draft is ready to publish.
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button class="button button--primary"&gt;Publish&lt;/button&gt;
+&lt;button class="button"&gt;Keep editing&lt;/button&gt;
+&lt;button class="button button--danger"&gt;Delete&lt;/button&gt;</code></pre>
+              <pre class="package__install" tabindex="0" aria-label="Install command for @nenkan/css"><code>npm install @nenkan/css</code></pre>
+              <div class="package__links">
+                <a class="button button--primary" href="/css/">Read the CSS docs</a>
+                <a class="text-link" href="https://github.com/nenkan/css">CSS source on GitHub</a>
+              </div>
+            </section>
+            <section class="package" aria-labelledby="ui-package">
+              <h2 id="ui-package">Or in React</h2>
+              <p><strong>@nenkan/ui</strong> wraps the same styles in components, so it needs both packages.</p>
+              <pre tabindex="0" aria-label="React code for the example"><code>import '@nenkan/css/dist/index.css';
+import { Button, Notice } from '@nenkan/ui';
+
+&lt;Notice modifier="info"&gt;
+  Your draft is ready to publish.
+&lt;/Notice&gt;
+
+&lt;Button modifier="primary"&gt;Publish&lt;/Button&gt;
+&lt;Button&gt;Keep editing&lt;/Button&gt;
+&lt;Button modifier="danger"&gt;Delete&lt;/Button&gt;</code></pre>
+              <pre class="package__install" tabindex="0" aria-label="Install command for @nenkan/ui"><code>npm install @nenkan/ui @nenkan/css</code></pre>
+              <div class="package__links">
+                <a class="button button--primary" href="/ui/">Browse the components</a>
+                <a class="text-link" href="https://github.com/nenkan/ui">React source on GitHub</a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="about" aria-labelledby="about">
+          <h2 id="about">Who makes this</h2>
+          <p>NENKAN LLC is a small software studio. We teach programming in English and Portuguese, and build apps for studying, publishing, home hunting, health and play.</p>
+          <p><a class="text-link" href="https://www.nen-kan.com/">See our products at nen-kan.com</a></p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer site-footer">
+      <div class="wrapper">
+        <span>&copy; NENKAN LLC</span>
+        <ul>
+          <li><a href="https://www.nen-kan.com/">nen-kan.com</a></li>
+          <li><a href="https://github.com/nenkan/nenkan.github.io">Edit this page on GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

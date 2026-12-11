@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NENKAN">
+  <defs>
+    <clipPath id="disc"><circle cx="32" cy="32" r="26.5"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#1b2f57"/>
+  <circle cx="32" cy="32" r="28.8" fill="none" stroke="#ef8a68" stroke-width="1.6" stroke-dasharray="1.6 3.4" stroke-linecap="round"/>
+  <g clip-path="url(#disc)">
+    <path d="M0 0 H64 V19 C 46 15, 22 21, 0 35 Z" fill="#4b97d6"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M12 23 C 19 16, 29 12.5, 40 12" stroke="#f6efe0" stroke-width="2.6"/>
+      <path d="M8 45 C 22 38.5, 42 38.5, 60 44" stroke="#4b97d6" stroke-width="3"/>
+      <path d="M16 53 C 27 49, 39 49, 52 52" stroke="#4b97d6" stroke-width="2"/>
+    </g>
+  </g>
+  <circle cx="41" cy="27" r="3.4" fill="#ef8a68"/>
+  <circle cx="48.5" cy="34" r="2" fill="#ef8a68"/>
+  <path d="M21 34.5 l1.1 2.6 2.6 1.1 -2.6 1.1 -1.1 2.6 -1.1 -2.6 -2.6 -1.1 2.6 -1.1 z" fill="#f6efe0"/>
+</svg>
